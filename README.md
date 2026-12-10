@@ -30,6 +30,14 @@
    pip install transformers torch pillow
 **Инструкция по использованию**
 Решение оформлено в Jupiter Notebook. Для запуска используйте Code в Python.
+from transformers import pipeline
+
+# Инициализация пайплайна для классификации изображений
+pipe = pipeline("image-classification", model="chriamue/bird-species-classifier")
+
+# Отправка изображения на анализ (по URL)
+result = pipe("https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/parrots.png")
+print(result)
 
 **Результаты тестирования на изображениях птиц**
 В ходе тестирования модели на различных изображениях птиц были получены следующие результаты:
